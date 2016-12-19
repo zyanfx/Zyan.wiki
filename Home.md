@@ -2,7 +2,7 @@
 
 * [English Documentation](https://zyan.codeplex.com/wikipage?title=English%20Documentation&referringTitle=Documentation)
 * [Deutsche Dokumentation](https://zyan.codeplex.com/wikipage?title=Deutsche%20Dokumentation&referringTitle=Documentation)
-* [API reference](http://zyan.sslk.ru/docs/v25/)
+* [API reference: v2.8 (latest)](http://zyan.sslk.ru/docs/v28/), [v2.5](http://zyan.sslk.ru/docs/v25/), [v2.4](http://zyan.sslk.ru/docs/v24/)
 
 # Samples
 
