@@ -12,6 +12,7 @@
 * [IPC channel console sample](https://gist.github.com/yallie/6065750)
 * [TopShelf-based service sample](https://gist.github.com/yallie/7a3a4a16ce8f4b9e74da)
 
-# Open source applications
+# Аpplications
 
 * [Zyan Drench](https://github.com/yallie/drench) game for Android (100,000+ installs at [Google Play](https://play.google.com/store/apps/details?id=yallie.Zyan.Drench))
+* [Projects using Zyan Communication Framework](http://zyan.codeplex.com/discussions/337472)
