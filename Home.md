@@ -11,6 +11,7 @@
 * [Async client console sample](https://gist.github.com/yallie/7d263d3a44c0c0936a7e)
 * [IPC channel console sample](https://gist.github.com/yallie/6065750)
 * [TopShelf-based service sample](https://gist.github.com/yallie/7a3a4a16ce8f4b9e74da)
+* [Using Disconnected and Reconnected events](https://gist.github.com/yallie/437ea4c087725693e1c2)
 
 # Аpplications
 
