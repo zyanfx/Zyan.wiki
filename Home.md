@@ -4,6 +4,14 @@
 * [Deutsche Dokumentation](https://zyan.codeplex.com/wikipage?title=Deutsche%20Dokumentation&referringTitle=Documentation)
 * [API reference: v2.8 (latest)](http://zyan.sslk.ru/docs/v28/), [v2.5](http://zyan.sslk.ru/docs/v25/), [v2.4](http://zyan.sslk.ru/docs/v24/)
 
+# Cool images
+
+<details><summary>Code coverage grid report</summary><p>
+
+ [![Code Coverage Grid](https://codecov.io/gh/yallie/zyan/branch/master/graphs/tree.svg)](https://codecov.io/gh/zyanfx/Zyan)
+
+</p></details>
+
 # Samples
 
 * [MiniChat sample project](https://github.com/zyanfx/Zyan/tree/master/examples/Zyan.Examples.MiniChat)
