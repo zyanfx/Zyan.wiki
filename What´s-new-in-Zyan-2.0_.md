@@ -11,7 +11,7 @@ Android version requires at least [Indie edition](http://xamarin.com/faq#pricing
 
 To help you get most of the modern multi-core architectures, Zyan enables writing multi-threaded server applications. When you spawn multiple threads to handle client requests, every thread still belongs to the session of the client that initiated the request. For example:
 
-{code: C#}
+```C#
 public void ServerMethod(string[]() args)
 {
      // print SessionID for debugging
@@ -28,9 +28,9 @@ public void ServerMethod(string[]() args)
               ServerSession.CurrentSession.SessionID);
      });
 }
-{code: C#}
+```
 
-ServerSession.CurrentSession property retains its value when the code spawns a new thread using Thread.Start(), ThreadPool.QueueUserWorkItem(), Task.Factory.StartNew(), Parallel.For() and Parallel.ForEach().
+`ServerSession.CurrentSession` property retains its value when the code spawns a new thread using Thread.Start(), ThreadPool.QueueUserWorkItem(), Task.Factory.StartNew(), Parallel.For() and Parallel.ForEach().
 
 ## Custom adjustable thread pool for server-side events
 
@@ -67,10 +67,10 @@ In previous versions of Zyan, events in the server components were always raised
 
 Legacy event raising mode is still available. It can be turned on for the whole server application using static boolean property ZyanComponentHost.LegacyBlockingEvents:
 
-{code: C#}
+```C#
 // enable blocking server-side events mode
 ZyanComponentHost.LegacyBlockingEvents = true;
-{code: C#}
+```
 
 ### Event semantic is now the same for both activation modes
 
@@ -82,7 +82,7 @@ To emulate pre-2.4 behavior (events only delivered to the same client), you can 
 
 You can now intercept subscriptions to your server-side events (for example, to be able to raise them locally):
 
-{code: C#}
+```C#
 // create call interceptor for event subscription
 var interceptor = new CallInterceptor(typeof(IMyService), 
 	MemberTypes.Method, "add_MyEvent", // «add_» + event name
@@ -91,7 +91,7 @@ var interceptor = new CallInterceptor(typeof(IMyService),
 		// suppress remote call (ignore subscription)
 		data.Intercepted = true;
 	});
-{code: C#}
+```
 
 ## Introducing NullChannel
 
@@ -104,7 +104,7 @@ This version includes a new remoting channel explicitly tuned for the local (ins
 
 Here is a sample of the NullChannel usage:
 
-{code:C#}
+```C#
 using System;
 using Zyan.Communication;
 using Zyan.Communication.Protocols.Null;
@@ -145,7 +145,7 @@ internal class Sample
 {
   public string Version { get { return "1.0"; } }
 }
-{code:C#}
+```
 
 ## Improvements in ZyanConnection class
 
@@ -157,7 +157,7 @@ ZyanConnection can now automatically select the proper client connection protoco
 * ipc:// — IpcBinaryClientProtocolSetup
 * null:// — NullClientProtocolSetup
 
-{code:C#}
+```C#
 // Zyan 2.3
 using Zyan.Communication.Protocols.Ipc;
 var protocol = new IpcBinaryClientProtocolSetup();
@@ -168,13 +168,13 @@ var connection = new ZyanConnection("ipc://portName/hostName");
 
 // overriding default protocol mapping for the tcp connections
 ClientProtocolSetup.RegisterClientProtocol("tcp://", () => new TcpCustomProtocolSetup());
-{code:C#}
+```
 
 ## Improvements of the duplex tcp channel
 
 New version of the duplex tcp channel supports lazy-initialized connections (enabled by default) and the bintTo configuration parameter. In Zyan 2.0–2.3, duplex tcp channel always binds to all available IP addresses (IPAddress.Any). Now we can specify what address it should bind to:
 
-{code: C#}
+```C#
 var tcpDuplexProtocol = new TcpDuplexServerProtocolSetup
 {
   TcpPort = 8084,
@@ -183,26 +183,26 @@ var tcpDuplexProtocol = new TcpDuplexServerProtocolSetup
 
 // add channel settings
 tcpDuplexProtocol.AddChannelSetting("bindTo", "127.0.0.1");
-{code: C#}
+```
 
 Prior to Zyan 2.4, duplex channel established the connection inside its constructor. This was just fine for Zyan, but could cause problems when the channel was used in legacy remoting applications:
 
-{code: C#}
+```C#
 // standard TcpChannel: this code will work even if the server is not yet started
 var srv1 = (IServer)Activator.GetObject(typeof(IServer), "tcp://srv:123/server.rem");
 
 // duplex tcp channel: this code will break with Zyan 2.3
 // if server is not started, but it will work well with Zyan 2.4
 var srv2 = (IServer)Activator.GetObject(typeof(IServer), "tcpex://srv:123/server.rem");
-{code: C#}
+```
 
 This behavior can be changed using the "connectDuringCreation" channel setting:
 
-{code: C#}
+```C#
 // enable legacy connection mode
 var clientProtocol = new TcpDuplexClientProtocolSetup();
 tcpDuplexProtocol.AddChannelSetting("connectDuringCreation", "true");
-{code: C#}
+```
 
 ## Other improvements
 
@@ -224,7 +224,7 @@ To summarize, standard event model has the following disadvantages in a client-s
 
 To address these issues, the new version of Zyan adds the ability to filter event handlers at the server-side based on event arguments (and, maybe, some server call context). Built-in flexible event filter can take any predicate expression and transfer it to the server, so the event will only be delivered to the client if the expression evaluates to true. Here is an example:
 
-{code:C#}
+```C#
 // establish connection, get the proxy and subscribe to the event
 using (var conn = new ZyanConnection(serverUrl, protocolSetup))
 {
@@ -240,7 +240,7 @@ using (var conn = new ZyanConnection(serverUrl, protocolSetup))
    proxy.SampleEvent += eventHandler.AddFilter((f, args) => args.Value == 123);
    ...
 }
-{code:C#}
+```
 
 ## Session-bound events
 
@@ -250,7 +250,7 @@ A special case of filtered events is session-bound events: events that are only 
 
 Call interceptors now can be enabled or disabled after creation. Interception pause mode is added to CallInterceptor class, allowing interceptor code to call any remote method without being intercepted. This mode is important when you can't simply use data.MakeRemoteCall(): suppose you need to call the method with other arguments (or you're going to call another remote method). Here is an example:
 
-{code:C#}
+```C#
 // create call interceptor
 var interceptor = CallInterceptor
   .For<IOracleHelperService>()
@@ -287,7 +287,7 @@ var interceptor = CallInterceptor
 
 // disable call interceptor
 interceptor.Enabled = false;
-{code:C#}
+```
 
 ## Proxy support in HttpCustomClientProtocolSetup
 
@@ -301,7 +301,7 @@ Create ZyanCatalog class and attach it to ZyanConnection, the rest is done autom
 Any components published by remote ZyanComponentHost will be available as exports in ZyanCatalog.
 Use CompositionContainer to resolve dependencies, as usual:
 
-{code:C#}
+```C#
 // shared assembly
 public interface IRemoteService
 {
@@ -325,7 +325,7 @@ using (var connection = new ZyanConnection(url))
 		Console.WriteLine("Hello from the other side!");
 	});
 }
-{code:C#}
+```
 
 ## Easier integration of Remoting sinks
 
@@ -338,9 +338,9 @@ of the Remoting channel and sinks to be used. This might be difficult if you don
 Zyan 2.2 simplifies the customizing. You now are able to add custom Remoting sinks to existing protocol setup classes. Or you compose your own protocol setup
 with the new fluent interface without the need of writing custom protocol setup classes.
 
-+Example 1: Add a custom .NET Remoting channel sink to an existing protocol setup class:+
+#### Example 1: Add a custom .NET Remoting channel sink to an existing protocol setup class:
 
-{code:C#}
+```C#
 var clientSetup = new TcpDuplexClientProtocolSetup()				
 	.AddClientSinkBeforeFormatter(new MyCustomLoggingClientSinkProvider())
 	.AddServerSinkAfterFormatter(new MyCustomLoggingServerSinkProvider());
@@ -348,10 +348,11 @@ var clientSetup = new TcpDuplexClientProtocolSetup()
 var serverSetup = new TcpBinaryServerProtocolSetup(8080)
 	.AddServerSinkBeforeFormatter(new MyCustomLoggingClientSinkProvider())
 	.AddClientSinkBeforeFormatter(new MyCustomLoggingClientSinkProvider());
-{code:C#}
-+Example 2: Build a custom protocol setup from scratch+
+```
 
-{code:C#}
+#### Example 2: Build a custom protocol setup from scratch
+
+```C#
 var clientSetup = ClientProtocolSetup.WithChannel((settings, clientSinks, serverSinks) => new TcpExChannel(settings, clientSinks, serverSinks))
 	.AddClientSink(new MyCustomLoggingClientSinkProvider())
 	.AddClientSink(new BinaryClientFormatterSinkProvider())
@@ -364,18 +365,20 @@ var serverSetup = ServerProtocolSetup.WithChannel((settings, clientSinks, server
 	.AddClientSink(new MyCustomLoggingClientSinkProvider())
 	.AddClientSink(new BinaryClientFormatterSinkProvider())
 	.AddChannelSetting("port", 8080);
-{code:C#}
+```
+
 As you can see, it´s very easy to customize protocol setups in Zyan 2.2.
 
 Writing your own .NET Remoting sinks (like MyCustomLoggingSink in the examples above) isn´t difficult. 
 See the following MSDN page for details: [http://msdn.microsoft.com/en-us/library/tdzwhfy3%28VS.80%29.aspx](http://msdn.microsoft.com/en-us/library/tdzwhfy3%28VS.80%29.aspx)
 
 ## Fast DynamicWires
+
 DynamicWireFactory is rewritten completely to make use of fast compiled Linq expressions.
 Event subscriptions and callback functions now work several times faster (depends on the platform).
 Here is an example session (running Mono 2.10.2 under OpenSuse 11.4):
 
-{{
+```
 yallie@OpenSuse:~/Dropbox/OldZyan> time mono IntegrationTest_DistributedEvents.exe 
 
 real    0m11.618s
@@ -386,33 +389,37 @@ yallie@OpenSuse:~/Dropbox/NewZyan> time mono IntegrationTest_DistributedEvents.e
 
 real    0m6.235s
 user    0m2.772s
-sys     0m0.061s}}
+sys     0m0.061s
+```
+
 ## Disconnection detection
+
 New ZyanConnection.Disconnected event allows detecting unexpected disconnection.
 Here is a short sample code snippet, how to use the new feature:
 
-{code:C#}
+```C#
 var conn = new ZyanConnection(url);
 conn.PollingEnabled = true;
 conn.PollingInterval = TimeSpan.FromMinutes(1);
 conn.Disconnected += (s, e) => Console.WriteLine("Connection is lost! Exception details: " + e.Exception.Message);
-{code:C#}
+```
+
 There is also a possibility to make reconnection attempts. Set the Retry property of the DisconnectedEventArgs to true, if you want Zyan to retry.
 Retries are done as long as your set the Retry property inside your event handler to true.
 
 For logging and troubleshooting purposes you can enable Polling Event Tracing on your host, to get notified when clients poll (sending heartbeat signals):
 
-{code:C#}
+```C#
 host.PollingEventTracingEnabled = true;
 host.ClientHeartbeatReceived += (s, e) => 
     Console.WriteLine(string.Format("{0}: Heartbeat from client session '{1}' received.", e.HeartbeatReceiveTime, e.SessionID));
-{code:C#}
+```
 ## Other highlights
+
 * SessionManagerBase class to simplify custom session manager implementation
 * Zyan.Communication.dll has now a strong name (Important for CAS policies and strict versioning)
 * Versioning of serialized types supports strict and lax mode
 * Several bugfixes: #[1107](http://zyan.codeplex.com/workitem/1107), #[1173](http://zyan.codeplex.com/workitem/1173), #[1227](http://zyan.codeplex.com/workitem/1227), #[1248](http://zyan.codeplex.com/workitem/1248), #[1252](http://zyan.codeplex.com/workitem/1252), #[1254](http://zyan.codeplex.com/workitem/1254), #[1255](http://zyan.codeplex.com/workitem/1255), #[1256](http://zyan.codeplex.com/workitem/1256), #[1259](http://zyan.codeplex.com/workitem/1259), #[1263](http://zyan.codeplex.com/workitem/1263), #[1308](http://zyan.codeplex.com/workitem/1308), #[1333](http://zyan.codeplex.com/workitem/1333)
-
 
 # What's new in Zyan 2.1?
 
@@ -421,7 +428,7 @@ Published components can now have generic methods, and Linq queries don't need a
 RegisterQueryableComponent() and CreateQueryableProxy() methods are now obsolete. To use Linq queries, implement an interface 
 with parameterless methods returning either IQueryable<T> or IEnumerable<T> as follows:
 
-{code:C#}
+```C#
 interface ISampleService
 {
 	IEnumerable<T> GetList<T>() where T : class;
@@ -439,24 +446,28 @@ using (var connection = new ZyanConnection(url))
 	    select c;
 	...
 }
-{code:C#}
+```
 
 ## Deterministic resource cleanup
+
 Explicit cleanup is useful in the following scenarios:
+
 * Single-call component uses some limited resource and implements IDisposable — it should be cleaned up upon method invocation
 * Singleton component does the same — it should be disposed of together with its owner, ZyanComponentHost
 * Some component is registered with the use of factory and requires explicit deinitialization
 For more information, please refer to [Deterministic resource cleanup](Deterministic-resource-cleanup) wiki page.
 
 ## Server-side MEF integration (not included in .NET 3.5 version)
+
 Managed Extensibility Framework (MEF) is an advanced IoC container and add-in framework available in .NET 4.0.
 Server-side MEF integration allows to set up server application declaratively by decorating public services with special attributes.
 For more information, see the dedicated wiki page: [Managed Extensibility Framework Integration](Managed-Extensibility-Framework-Integration).
 
 ## Duck typing
+
 Duck typing is a kind of dynamic typing where the objects are treated as having the same type when they provide identical methods and properties (see [Duck Typing](http://en.wikipedia.org/wiki/Duck_typing) in Wikipedia). Zyan allows registering components by calling Register<I, T>(...) when type T doesn't implement interface I, but has all methods and properties defined in I. Zyan automatically does all the necessary registration-time and invocation-time checks (i. e., it throws registration exception when not all methods and properties of I are implemented by type T):
 
-{code:c#}
+```c#
 // This is an interface defined in our library
 public interface IMyInterface
 {
@@ -488,19 +499,23 @@ using (var conn = new ZyanConnection(...))
     var proxy = conn.CreateProxy<IMyInterface>();
     proxy.DoStuff();
 }
-{code:c#}
+```
 
 ## Other highlights
+
 * NUnit test project (both MSTest and NUnit frameworks are now supported)
 * Numerous Mono interoperability improvements in TcpExChannel and InterLinq
 * MonoDevelop 2.x IDE support (separate solution and project files)
 
 # What's new in Zyan 2.0?
+
 ## Communicate bi-directional through client firewalls (NAT)
+
 Zyan 2.0 introduces a new transport channel. It´s called TcpExChannel and implements a bi-directional protocol. This makes it possible for clients to receive events and callbacks from server even through a client side NAT firewall. Just use the TcpDuplexClientProtocolSetup and TcpDuplexServerProtocolSetup in your applications to take advantage of this new feature.
 
 #### Example:
-{code:c#}
+
+```c#
 // Setting up duplex channel on server with port 8080, no authentication and encryption enabled
 TcpDuplexServerProtocolSetup protocol = new TcpDuplexServerProtocolSetup(8080, new NullAuthenticationProvider(), true);
 using (ZyanComponentHost host = new ZyanComponentHost("YourApp", protocol))
@@ -511,13 +526,14 @@ using (ZyanComponentHost host = new ZyanComponentHost("YourApp", protocol))
 // Setting up duplex channel on client
 TcpDuplexClientProtocolSetup protocol = new TcpDuplexClientProtocolSetup(true);
 ZyanConnection connection = new ZyanConnection("tcpex://server:8080/YourApp",protocol); // Note the 'tcpex' prefix!
-{code:c#}
+```
 
 ## Call Interception
+
 Zyan 2.0 provides you with a new call interception feature. This is very useful if specific calls should be canceled, monitored, or for caching scenarios. You can decide which calls to intercept.
 
 #### Example:
-{code:c#}
+```c#
 // Sexual content filter for chat application implemented with Zyan call interception
 connection.CallInterceptors.For<IMiniChat>().Add(
     (IMiniChat chat, string nickname, string message) => chat.SendMessage(nickname, message),
@@ -529,12 +545,13 @@ connection.CallInterceptors.For<IMiniChat>().Add(
             data.Intercepted = true;
         }
     });
-{code:c#}
+```
 
 ## LINQ support
+
 Zyan 2.0 comes with an easy way to integrate LINQ queries in your distributed applications. LINQ support is implemented in the Zyan.InterLinq assembly. Add a reference to that new assembly to your project. Publish your server side LINQ sources with a unique name:
 
-{code:c#}
+```c#
 // Register LINQ source
 host.RegisterQueryableComponent("YourSourceName", t => GetYourLinqSource(t));
 
@@ -548,10 +565,11 @@ private IEnumerable GetYourLinqSource(Type t)
 {
     ...
 }
-{code:c#}
+```
+
 LINQ queries can be easily executed from client on the published queryable component. Look at the following example code:
 
-{code:c#}
+```c#
 // Create a proxy for the published queryable component
 var proxy = connection.CreateQueryableProxy("YourSourceName");
 
@@ -560,7 +578,8 @@ var result = from item in proxy.Get<Item>()
              where item.Name.StartsWith("Hello World")
              orderby item.Name
              select item;
-{code:c#}
+```
 
 ## OneWay support
+
 .NET Remoting knows OneWay methods. That are methods which are marked with an {"[OneWay](OneWay)"} attribute. OneWay methodes don´t block the calling thread, so they´re useful for fire & forget scenarios. Zyan 2.0 now recognizes OneWay attributes, too. You can use them the same way you would do with .NET Remoting.
