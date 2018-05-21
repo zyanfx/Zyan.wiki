@@ -12,7 +12,8 @@ The client accesses remote component's methods through the _proxy_. Proxy is an 
 |Shared Assembly|Contains public interfaces of the remote components|
 |Server Assembly|Contains hosting and components implementation code|
 
->**Important!** Both Client and Server assemblies should reference `Zyan.Communications.dll` assembly.
+>**Important!**  
+>Both Client and Server assemblies should reference `Zyan.Communications.dll` assembly.
 
 ### Component creation
 
