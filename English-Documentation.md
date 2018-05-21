@@ -19,3 +19,4 @@
 	* [Subscribe to events](Using-events)
 	* [Attach filters to events](Event-filters)
 	* [Write distributed Event Based Components](Writing-distributed-Event-Based-Components)
+	* [Use Secure Remote Password (SRP-6a) authentication protocol](Using-SRP-6a-protocol)
