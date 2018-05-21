@@ -6,12 +6,12 @@ Interface for session management system.
 
 |Member|Description|
 |------|-----------|
-|![](https://github.com/zyanfx/Zyan/wiki/ISessionManager%20interface_method.png) ExistSession|Checks whether the given session exists.|
-|[[ISessionManager interface_method.png]] GetSessionBySessionID|Returns session by session identifier.|
-|[[ISessionManager interface_method.png]] StoreSession|Saves session.|
-|[[ISessionManager interface_method.png]] RemoveSession|Removes given session.|
-|[[ISessionManager interface_method.png]] SetSessionVariable|Assigns a value to the session variable.|
-|[[ISessionManager interface_method.png]] GetSessionVariable|Returns session variable value.|
-|[[ISessionManager interface_method.png]] Dispose|Disposes unmanaged resources.|
-|[[ISessionManager interface_property.png]] SessionAgeLimit|Gets or sets maximal session lifetime (in minutes).|
-|[[ISessionManager interface_property.png]] SessionSweepInterval|Gets or sets session cleanup interval (in minutes).|
+|:runner: ExistSession|Checks whether the given session exists.|
+|:runner: GetSessionBySessionID|Returns session by session identifier.|
+|:runner: StoreSession|Saves session.|
+|:runner: RemoveSession|Removes given session.|
+|:runner: SetSessionVariable|Assigns a value to the session variable.|
+|:runner: GetSessionVariable|Returns session variable value.|
+|:runner: Dispose|Disposes unmanaged resources.|
+|:point_right: SessionAgeLimit|Gets or sets maximal session lifetime (in minutes).|
+|:point_right: SessionSweepInterval|Gets or sets session cleanup interval (in minutes).|
