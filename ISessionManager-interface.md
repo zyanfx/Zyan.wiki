@@ -1,4 +1,4 @@
-[[ISessionManager interface_usa.gif]] **English**
+:us: **English**
 ### ISessionManager interface
 Namespace: **Zyan.Communication.SessionMgmt**
 
