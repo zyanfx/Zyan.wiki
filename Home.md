@@ -1,8 +1,8 @@
 # Documentation
 
-* [[:us: English Documentation|English-Documentation]]
-* [[:de: Deutsche Dokumentation|Deutsche-Dokumentation]]
-* [:books: API reference: v2.8 (latest)](http://zyan.sslk.ru/docs/v28/), [v2.5](http://zyan.sslk.ru/docs/v25/), [v2.4](http://zyan.sslk.ru/docs/v24/)
+* :us: [[English Documentation|English-Documentation]]
+* :de: [[Deutsche Dokumentation|Deutsche-Dokumentation]]
+* :books: [API reference: v2.8 (latest)](http://zyan.sslk.ru/docs/v28/), [v2.5](http://zyan.sslk.ru/docs/v25/), [v2.4](http://zyan.sslk.ru/docs/v24/)
 
 # Cool images
 
