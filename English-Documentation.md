@@ -1,4 +1,4 @@
-[[English Documentation_usa.gif]] **English**
+:us: **English**
 
 ### Table of contents
 
