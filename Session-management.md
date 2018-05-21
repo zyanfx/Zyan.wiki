@@ -29,5 +29,5 @@ var sessionManager = new SqlSessionManager(connectionString, "dbo", "Session", "
 var host = new ZyanHost("ExampleHost", protocol, sessionManager);
 ```
 
-You can write your own session manager by implementing [[ISessionManager]] interface.
+You can write your own session manager by implementing [[ISessionManager|ISessionManager-interface]] interface.
 
