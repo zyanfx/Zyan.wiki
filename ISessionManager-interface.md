@@ -1,5 +1,4 @@
 [[ISessionManager interface_usa.gif]] **English**
-[[ISessionManager interface_method.png]]
 ### ISessionManager interface
 Namespace: **Zyan.Communication.SessionMgmt**
 
@@ -7,7 +6,7 @@ Interface for session management system.
 
 |Member|Description|
 |------|-----------|
-|[[ISessionManager interface_method.png]] ExistSession|Checks whether the given session exists.|
+|![](https://github.com/zyanfx/Zyan/wiki/ISessionManager%20interface_method.png) ExistSession|Checks whether the given session exists.|
 |[[ISessionManager interface_method.png]] GetSessionBySessionID|Returns session by session identifier.|
 |[[ISessionManager interface_method.png]] StoreSession|Saves session.|
 |[[ISessionManager interface_method.png]] RemoveSession|Removes given session.|
