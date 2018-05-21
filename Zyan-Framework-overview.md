@@ -4,7 +4,7 @@ Zyan is a framework for easy and intuitive development of distributed applicatio
 
 ### Architecture
 
-![](Zyan Framework overview_Zyan Architecture.png)
+![Zyan Framework overview_Zyan Architecture.png](https://raw.githubusercontent.com/wiki/zyanfx/Zyan/Zyan%20Framework%20overview_Zyan%20Architecture.png)
 
 Server components are registered in the component catalog. Zyan component host provides remote access to the components registered in the catalog. Clients use Zyan connection to access remote components via proxy objects. Client makes remote component calls by invoking methods on a proxy object.
 
