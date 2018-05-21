@@ -4,7 +4,7 @@ Zyan ist ein Framework für die einfache und intuitive Erstellung verteilter .NE
 
 ### Architektur
 
-[[Übersicht über Zyan_Zyan Architektur.png]]
+![[Übersicht über Zyan_Zyan Architektur.png]]
 
 Server Komponenten werden in einem Komponenten Katalog registriert. Der Zyan Komponenten Host macht die Komponenten eines Katalogs für den entfernten Zugriff zugänglich. Clients stellen über ein Zyan Verbindungsobjekt eine Verbindung zum Komponenten Host her. Als Stellvertreter der Server Komponente wird in der Anwendungsdomäne des Clients ein Proxy erzeugt. Über den Proxy kann der Client Methoden der Server Komponente aufrufen.
 
