@@ -1,3 +1,7 @@
+# What's new in Zyan 2.11?
+
+This version adds the secure [[SRP-6a authentication protocol|Using-SRP-6a-protocol]] support.
+
 # What's new in Zyan 2.5?
 
 In this release we are proud to introduce Android platform support (using [Xamarin Mono for Android](xamarin.com/monoforandroid) version 4.6 or greater). Android version of the library is still in its beta stage, so we welcome beta-testers. Mobile version supports most features of the full desktop version, except of the following:
