@@ -2,26 +2,33 @@ The content of this page has been copied from [WebArchive](http://web.archive.or
 
 # GotDotNet User Sample: TcpEx Remoting Channel 
 
-**TcpEx Remoting Channel: [TcpExChannel.rar](http://download-codeplex.sec.s-msft.com/Download?ProjectName=zyan&DownloadId=848057)**
-_Uploaded by [Deason](https://www.codeplex.com/site/users/view/rikware), [rikware.com](http://www.rikware.com/)_
+|TcpEx Remoting Channel|[TcpExChannel.rar](http://download-codeplex.sec.s-msft.com/Download?ProjectName=zyan&DownloadId=848057)|
+|----------------------|---|
+|Uploaded by [Deason](https://www.codeplex.com/site/users/view/rikware)|[rikware.com](http://www.rikware.com/)|
 
 ### Description
-The TcpEx channel is a replacement for the built-in Tcp remoting channel. It improves on the standard tcp channel by allowing communication in both directions on a single tcp connection, instead of opening a second connection for events and callbacks. The channel has similar goals to Ingo Rammer's Bidirectional Tcp Channel; however, it does not use any explicit threads and supports hostnames as well as IP addresses. Updated: 14/4/03 - See TcpExChannel.html for details. Updated v1.2 - 19/11/03 - check http://g2.fit.qut.edu.au/G2P2P/Utilities/ for any further developments.
+
+The TcpEx channel is a replacement for the built-in Tcp remoting channel. It improves on the standard tcp channel by allowing communication in both directions on a single tcp connection, instead of opening a second connection for events and callbacks. The channel has similar goals to Ingo Rammer's Bidirectional Tcp Channel; however, it does not use any explicit threads and supports hostnames as well as IP addresses. 
+
+* Updated: 14/4/03 — See TcpExChannel.html for details. 
+* Updated v1.2 — 19/11/03 — check http://g2.fit.qut.edu.au/G2P2P/Utilities/ for any further developments.
 
 ----
 **GuyEttinger** _Posted on:  04/16/2003 09:29:05_ — **Great Channel**
 
 This is definately looking to be a strong implementation of a bidirectional tcp channel. Keep up the good work!
+
 ----
 **[dcazzulino](http://www.codeplex.com/site/users/view/dcazzulino)** _Posted on:  08/07/2003 12:04:31_
 
 A trivial but almost required and urgent update is to make the private MessageException class derive from IOException, to keep catch blocks (usually trapping SocketException and IOException) compatible with built-in channel.
+
 ----
 **KimmoK** _Posted on:  09/25/2003 06:23:42_
 
 Updating due to .NET framework 1.1 is also required. To get the sample working in 1.1 you need to modify TcpExChannel.cs. Changes below. Two lines are added and one line changed. Note that only relevant code is shown below (e.g. two unchanged lines are missing from the code below. They are not deleted, just not shown) 
 
-{code:c#}
+```c#
 void Initialise( ... ) 
 { 
    IDictionary props = new Hashtable(); // for .NET 1.1 
@@ -29,11 +36,13 @@ void Initialise( ... )
 
    if (serverSinkProvider == null) 
       serverSinkProvider = new BinaryServerFormatterSinkProvider(props, null); // params added
-{code:c#}
+```
+
 ----
 **Geco** _Posted on:  11/06/2003 03:14:48_
 
 What about scalability?
+
 ----
 **TheLoneCabbage** _Posted on:  02/18/2004 04:47:20_
 
@@ -43,7 +52,7 @@ The moral of the following story, is that both the marshaled class, and the clas
 
 Now feel free to critisize me for the bad programming practices you see in the following code. 
 
-{code:c#}
+```c#
 namespace TestServer 
 { 
    class TestServer 
@@ -60,9 +69,6 @@ namespace TestServer
       } 
       } 
 } 
-
-
-
 
 namespace TestClass 
 { 
@@ -105,8 +111,6 @@ namespace TestClass
    } 
 } 
 
-
-
 namespace TestClient 
 { 
    [Serializable](Serializable) 
@@ -134,8 +138,9 @@ namespace TestClient
 
          tc.PokeBack(42); 
    } 
-}. 
-{code:c#}
+} 
+```
+
 ----
 **[BobishKindaGuy](http://www.codeplex.com/site/users/view/BobishKindaGuy)** _Posted on:  06/30/2005 09:42:15_
 
@@ -154,11 +159,13 @@ The others are similar ("could not be found"), regarding "TcpExChannel", "testcl
 
 Thanks for any clarification. 
 Bob
+
 ----
 **[BobishKindaGuy](http://www.codeplex.com/site/users/view/BobishKindaGuy)** _Posted on:  06/30/2005 16:04:31_
 
 I've converted this project to VB.NET, and got it down to 1 build error. 
 Would anyone like to review my code and make it work?
+
 ----
 **chrislove** _Posted on:  07/29/2005 09:22:11_
 
@@ -169,6 +176,7 @@ System.Runtime.Remoting
 listed as one of your references. Project/Add Reference.. then choose System.Runtime.Remoting. 
 
 Hope that helps!
+
 ----
 **[Igilima](http://social.msdn.microsoft.com/profile/igilima/)** _Posted on:  01/17/2006 11:32:37_
 
@@ -187,6 +195,7 @@ Unhandled messages get queue'd into the outstandingMessages hashtable using conn
 My attempted fix was to change the key being used to queue into outstandingMessages and use the LocalGuid instead of LocalAddress. Now all my method calls completed but I suddenly found that my client-side messages were getting messed up because either wrong methods were being called or wrong message bodies were being used. 
 
 Anyway, I don't have time to pursue a fix for this right now but I figured I would post what I know for posterity before I swap in a different channel implementation. 
+
 ----
 **[BobishKindaGuy](http://www.codeplex.com/site/users/view/BobishKindaGuy)** _Posted on:  01/17/2006 11:52:33_
 
@@ -212,10 +221,12 @@ After a LOT of trial and error, this seems to be working, because the queue proc
 
 Let me know if anything needs clarification.
 _Post edited by BobishKindaGuy on 01/17/2006 11:56:52_
+
 ----
 **bfrasure** _Posted on:  02/27/2007 15:38:20_
 
 Are you able to post this code here? I'm running into a similar problem. This seems to be a good tool but just scalable enough. It's a shame the author has left it behind. 
+
 ----
 **[BobishKindaGuy](http://www.codeplex.com/site/users/view/BobishKindaGuy)** _Posted on:  02/27/2007 16:09:04_
 
@@ -244,4 +255,5 @@ As far as sending you code, it's fairly integrated into my app. Hard to isolate 
 
 If you need my help, are you in a position to pay for any consulting time? 
 I hope this helps a bit.
+
 ----
