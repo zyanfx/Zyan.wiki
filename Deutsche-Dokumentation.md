@@ -1,4 +1,4 @@
-![Deutsch](Deutsche Dokumentation_germany.gif) **Deutsch**
+[[Deutsche Dokumentation_germany.gif]] **Deutsch**
 
 ### Inhalt
 
