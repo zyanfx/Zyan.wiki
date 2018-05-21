@@ -3,7 +3,7 @@
 ### Table of contents
 
 * [Zyan Framework overview](Zyan-Framework-overview)
-* [What´s new in Zyan 2.x](What's-new-in-Zyan)
+* [What´s new in Zyan 2.x](What%60s-new-in-Zyan)
 * [Getting started](Getting-started)
 * [Network protocols setup](Network-protocols-setup)
 * [Session management](Session-management)
