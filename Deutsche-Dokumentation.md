@@ -1,4 +1,4 @@
-[[Deutsche Dokumentation_germany.gif]] **Deutsch**
+:de: **Deutsch**
 
 ### Inhalt
 
