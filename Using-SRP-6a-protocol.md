@@ -89,7 +89,7 @@ var salt = srp.GenerateSalt();
 var privateKey = srp.DerivePrivateKey(salt, userName, password);
 var verifier = srp.DeriveVerifier(privateKey);
 
-// save userName, privateKey and verifier in the database
+// save userName, salt and verifier in the database
 ```
 Note: password is never sent to the server and is not saved to the database in any form.
 
