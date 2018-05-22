@@ -77,3 +77,54 @@ public interface ISrpAccount
 ```
 
 Storing and retrieving the user accounts is up to the application developer. The typical storage for the user accounts is a database table.
+
+#### Adjustable parameters
+
+This implementation of the SRP-6a protocol has the following adjustable parameters:
+
+|Name|Description|Default value|
+|----|-----------|-------------|
+|N|Large safe prime|0xAC6BDB41... (2048 bits)|
+|g|Generator|2|
+|H|Hash function|SHA256|
+
+The parameters are represented by `SrpParameters` class. The default constructor produces the default parameters:
+
+```c#
+var defaultParams = new SrpParameters(); // sha256, 2048-bit safe prime, g=2
+```
+
+To change the parameters, use `SrpParameters.Create<T>` static method where `T` is a hashing algorithm type defined in the `System.Security.Cryptography` namespace:
+
+```c#
+using System.Security.Cryptography;
+
+var sha512 = SrpParameters.Create<SHA512>();
+var sha384 = SrpParameters.Create<SHA384>();
+```
+`N` and `g` parameters are also adjustable:
+
+```c#
+var tmp = SrpParameters.Create<MD5>("23", "5"); // not safe, just an example
+```
+#### Using custom SRP parameters
+
+`SrpAuthCredentials` and `SrpAuthenticationProvider` classes both accept optional `SrpParameters` argument. Make sure to use the same parameters on both sides of the wire:
+
+```c#
+// interfaces
+public static class Setup
+{
+    // sha384, 512-bit prime number (faster, but less safe), g=5
+    public static SrpParameters MySrpParameters { get; } = SrpParameters.Create<SHA384>(
+        "115b8b692e0e045692cf280b436735c77a5a9e8a9e7ed56c965f87db5b2a2ece3", "05");
+}
+
+// server
+var authProvider = new SrpAuthenticationProvider(userRepository, Setup.MySrpParameters);
+
+// client
+var credentials = new SrpAuthCredentials(userName, password);
+```
+
+Note: saved credentials depend on the SRP parameters used. Adjusting the SRP parameters will require changing all the user's passwords.
