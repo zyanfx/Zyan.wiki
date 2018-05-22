@@ -78,6 +78,25 @@ public interface ISrpAccount
 
 Storing and retrieving the user accounts is up to the application developer. The typical storage for the user accounts is a database table.
 
+#### Registering a new user account
+
+SRP user accounts have three attributes: `UserName`, `Salt` and `Verifier` (called `I`, `s` and `V` in the original paper). To register a new account, use the `SrpClient` class to generate a salt and derive the private key and the verifier as shown below:
+
+```c#
+// ask the user for his userName and password
+var srp = new SrpClient();
+var salt = srp.GenerateSalt();
+var privateKey = srp.DerivePrivateKey(salt, userName, password);
+var verifier = srp.DeriveVerifier(privateKey);
+
+// save userName, privateKey and verifier in the database
+```
+Note: password is never sent to the server and is not saved to the database in any form.
+
+#### A note on case sensitivity
+
+SRP-6a protocol user name and password are both case-sensitive. If your application requires case-insensitive user names and/or passwords, make sure to convert them to the lower case before processing them.
+
 #### Adjustable parameters
 
 This implementation of the SRP-6a protocol has the following adjustable parameters:
