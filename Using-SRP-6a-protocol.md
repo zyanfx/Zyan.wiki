@@ -126,6 +126,12 @@ var sha384 = SrpParameters.Create<SHA384>();
 ```c#
 var tmp = SrpParameters.Create<MD5>("23", "5"); // not safe, just an example
 ```
+[RFC5054](https://www.ietf.org/rfc/rfc5054.txt) specifies a few groups for the SRP implementations based on 1024-, 1536-, 2048-, 3072-, 4096-, 6144-, and 8192-bit safe prime numbers. These standard groups are accessible through the `SrpParameters.CreateXxxx<T>` methods, for example:
+
+* SrpParameters.Create1024<SHA1>() — 1024-bit group, SHA1 hash
+* SrpParameters.Create4096<SHA256>() — 4096-bit group, SHA256 hash
+* SrpParameters.Create8192<SHA512>() — 8192-bit group, SHA512 hash, etc.
+
 #### Using custom SRP parameters
 
 `SrpCredentials` and `SrpAuthenticationProvider` classes both accept optional `SrpParameters` argument. Make sure to use the same parameters on both sides of the wire:
